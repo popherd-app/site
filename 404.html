@@ -4,35 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Invite · Popherd</title>
+<title>Popherd · Popherd</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header><a class="brand" href="/">Popherd</a></header>
 <main>
-<div id="invite">
-<h1>You're invited to Popherd</h1>
-<p>A friend sent you this link so the two of you can connect.</p>
-<div class="card">
-<p><strong>1.</strong> <a class="button" href="/get">Get the app</a></p>
-<p>Android only for now. It is not in the Play Store yet, so your phone will ask you to allow the install.</p>
+<div id="page">
+<h1 id="h-get">Get Popherd</h1>
+<h1 id="h-invite" hidden>You're invited to Popherd</h1>
+<p id="p-invite" hidden>A friend sent you this link so the two of you can connect.</p>
+<p>Popherd is in a small private test. Pick how you want to use it.</p>
+<div class="card" id="web">
+<h2>In the browser</h2>
+<p><span class="button off">Browser version: coming soon</span></p>
+<p>It is not open yet. For now, Popherd is the Android app.</p>
 </div>
-<div class="card">
-<p><strong>2.</strong> <a class="button" id="open" href="#">Open my invite</a></p>
+<div class="card" id="android">
+<h2>On an Android phone</h2>
+<div id="and-phone">
+<p><a class="button" href="https://expo.dev/artifacts/eas/LdAOfikXYAXFC0B4kGUzLLDB0GhZRlqAPLyc4UBcbYo.apk">Download</a></p>
+<p>It is not in the Play Store yet, so your phone will ask you to allow the install. That is expected.</p>
+<ol>
+<li>Tap Download, then open the file.</li>
+<li>If your phone says it can't install apps from your browser, tap Settings, allow it, and go back.</li>
+<li>Tap Install. If Google asks, choose to install anyway.</li>
+</ol>
+</div>
+<div id="and-other" hidden>
+<p>The app is for Android phones only for now. Open this same address on your Android phone to install it.</p>
+</div>
+</div>
+<div class="card" id="mine">
+<h2>Your invite</h2>
+<div id="mine-phone" hidden>
+<p><a class="button" id="open" href="#">Open my invite</a></p>
 <p>After you have installed the app, come back to this page and tap here.</p>
 </div>
-<p>Popherd is in a small private test. Everything in it, your account included, will be deleted when the test ends.</p>
+<div id="mine-other" hidden>
+<p>Your invite is in this link. For the app, open this same link on your Android phone after you have installed it.</p>
+</div>
+<div id="mine-none">
+<p>If a friend sent you a link, open that link instead of this page. It brings their invite with it.</p>
+</div>
+</div>
+<p>Everything in the test, your account included, will be deleted when the test ends.</p>
 </div>
 <div id="missing" hidden>
 <h1>Page not found</h1>
 <p>There is nothing at this address. <a href="/">Go to the start page.</a></p>
 </div>
 <script>
-// Puts the invite's token, read from this page's own address, into the "Open my invite" button. Sends nothing anywhere.
+// Reads this page's own address and the kind of device, and shows the matching form. With an invite in the address it puts the
+// token into "Open my invite" and into the browser link. Sends nothing anywhere and keeps nothing.
 (function () {
-  var m = window.location.pathname.match(/^\/(?:r|i)\/([A-Za-z0-9_-]+)\/?$/);
-  if (!m) { document.getElementById('invite').hidden = true; document.getElementById('missing').hidden = false; return; }
-  document.getElementById('open').setAttribute('href', 'com.projectwhosdat.west://r/' + m[1]);
+  var d = document, id = function (x) { return d.getElementById(x); };
+  var show = function (x, on) { var e = id(x); if (e) e.hidden = !on; };
+  var path = window.location.pathname;
+  var m = path.match(/^\/(?:r|i)\/([A-Za-z0-9_-]{1,200})\/?$/);
+  if (!m && !/^\/get(?:\.html)?\/?$/.test(path)) { show('page', false); show('missing', true); return; }
+  var android = /Android/i.test(navigator.userAgent || '');
+  show('and-phone', android); show('and-other', !android);
+  if (!m) return;
+  show('h-get', false); show('h-invite', true); show('p-invite', true);
+  show('mine-none', false); show('mine-web', true); show('mine-phone', android); show('mine-other', !android);
+  id('open').setAttribute('href', 'com.projectwhosdat.west://r/' + m[1]);
+  var w = id('web-link'); if (w) w.setAttribute('href', w.getAttribute('data-base') + '/r/' + m[1]);
 })();
 </script>
 
