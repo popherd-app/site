@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invite · Popherd</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="brand" href="/">Popherd</a></header>
+<main>
+<div id="invite">
+<h1>You're invited to Popherd</h1>
+<p>A friend sent you this link so the two of you can connect.</p>
+<div class="card">
+<p><strong>1.</strong> <a class="button" href="/get">Get the app</a></p>
+<p>Android only for now. It is not in the Play Store yet, so your phone will ask you to allow the install.</p>
+</div>
+<div class="card">
+<p><strong>2.</strong> <a class="button" id="open" href="#">Open my invite</a></p>
+<p>After you have installed the app, come back to this page and tap here.</p>
+</div>
+<p>Popherd is in a small private test. Everything in it, your account included, will be deleted when the test ends.</p>
+</div>
+<div id="missing" hidden>
+<h1>Page not found</h1>
+<p>There is nothing at this address. <a href="/">Go to the start page.</a></p>
+</div>
+<script>
+// Puts the invite's token, read from this page's own address, into the "Open my invite" button. Sends nothing anywhere.
+(function () {
+  var m = window.location.pathname.match(/^\/(?:r|i)\/([A-Za-z0-9_-]+)\/?$/);
+  if (!m) { document.getElementById('invite').hidden = true; document.getElementById('missing').hidden = false; return; }
+  document.getElementById('open').setAttribute('href', 'com.projectwhosdat.west://r/' + m[1]);
+})();
+</script>
+
+</main>
+<footer>Questions: <a href="mailto:hello@popherd.com">hello@popherd.com</a></footer>
+</body>
+</html>

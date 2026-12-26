@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.projectwhosdat.west",
+      "sha256_cert_fingerprints": [
+        "DF:F2:23:77:39:B6:58:3F:83:40:C4:D5:A1:1E:AE:22:64:24:3A:C9:84:18:65:EB:B1:A9:62:97:A0:A1:20:38"
+      ]
+    }
+  }
+]
